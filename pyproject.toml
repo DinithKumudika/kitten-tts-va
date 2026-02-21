@@ -1,0 +1,16 @@
+[project]
+name = "kitten-tts-va"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "gradio>=6.6.0",
+    "numpy>=2.4.2",
+    "nvidia-cublas-cu12>0",
+    "nvidia-cudnn-cu12>0",
+    "ollama>=0.6.1",
+    "pydantic>=2.12.5",
+    "pyyaml>=6.0.3",
+    "sounddevice>=0.5.5",
+]

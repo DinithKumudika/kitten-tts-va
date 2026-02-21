@@ -1,0 +1,54 @@
+model:
+  # The repository ID of the model on the Hugging Face Hub.
+  repo_id: KittenML/kitten-tts-mini-0.8
+
+# --- TTS Engine Settings ---
+# Configures the hardware and core settings for the speech synthesis engine.
+tts_engine:
+  # Determines which hardware to use for inference. This is a critical performance setting.
+  # Valid options: "auto", "cuda", "gpu", "cpu"
+  # - "auto": Automatically uses an NVIDIA GPU if one is detected, otherwise falls back to the CPU.
+  # - "cuda" or "gpu": Explicitly forces the use of an NVIDIA GPU. The server will fail to start if one is not available.
+  # - "cpu": Forces the use of the CPU, even if a powerful GPU is present.
+  device: auto
+
+llm_engine:
+  # The model ID of the model on the llm inference engine.
+  model_id: gemma3:4b
+
+paths:
+  # The directory where downloaded model files will be cached.
+  model_cache: model_cache
+  # The default directory where generated audio files will be saved.
+  output: outputs
+
+# --- Default Generation Parameters ---
+# Default values for the speech generation process.
+generation_defaults:
+  # The default speed of the generated speech.
+  # 1.0 is normal speed. > 1.0 is faster, < 1.0 is slower.
+  speed: 1.1
+  # Default language for the phonemizer. The current model is trained for English.
+  language: en
+  # Default voice for the TTS engine.
+  voice: Bella
+# --- Audio Output Settings ---
+# Controls the format and quality of the final audio file.
+audio_output:
+  # The default audio format for the output file.
+  # - "wav": Highest quality, uncompressed, large file size. Best for processing.
+  # - "mp3": Good quality, compressed, small file size. Best for sharing and listening.
+  # - "opus": Excellent quality, highly compressed, smallest file size. Best for streaming/web.
+  format: wav
+  # The sample rate of the output audio in Hz.
+  # 24000 is the native sample rate of the KittenTTS model, Higher values (e.g., 48000) will resample the audio but won't add more detail.
+  sample_rate: 24000
+# --- General UI Settings ---
+# Controls the appearance and static elements of the web interface.
+ui:
+  # The theme of the web interface. Valid options: "dark", "light", "soft"
+  theme: dark
+  # The title that appears in the browser tab.
+  title: 🐾 Kitten TTS Voice Assistant
+  # The description that appears below the title.
+  description: A simple web interface for generating speech using KittenTTS.
